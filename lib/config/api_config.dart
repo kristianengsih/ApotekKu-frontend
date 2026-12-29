@@ -26,7 +26,7 @@ class ApiConfig {
     if (_fromEnv.isNotEmpty) return normalize(_fromEnv);
     if (kIsWeb) return 'http://localhost:8080';
     if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.25.109.55:8080';
+      return 'http://10.112.57.55:8080';
     }
     return 'http://localhost:8080';
   }

@@ -38,7 +38,7 @@ class Art {
   static String kategoriObat({String top = '#FB7185'}) => _svg(
     '0 0 40 40',
     'stroke="#2E1A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"',
-    '<g transform="rotate(35 20 20)"><rect x="10" y="3" width="20" height="34" rx="10" fill="#FFFFFF"></rect><path d="M10 18v-5a10 10 0 0 1 20 0v5Z" fill="${top}"></path></g><circle cx="13" cy="24" r="1.800" fill="#2E1A47" stroke="none"></circle><circle cx="21" cy="27" r="1.800" fill="#2E1A47" stroke="none"></circle><path d="M14 29q2 3 5 1" fill="none"></path>',
+    '<g transform="rotate(35 20 20)"><rect x="10" y="3" width="20" height="34" rx="10" fill="#FFFFFF"></rect><path d="M10 18v-5a10 10 0 0 1 20 0v5Z" fill="$top"></path></g><circle cx="13" cy="24" r="1.800" fill="#2E1A47" stroke="none"></circle><circle cx="21" cy="27" r="1.800" fill="#2E1A47" stroke="none"></circle><path d="M14 29q2 3 5 1" fill="none"></path>',
   );
 
   static String kategoriVitamin() => _svg(
@@ -107,7 +107,7 @@ class Art {
   }) => _svg(
     '0 0 90 72',
     'stroke="#2E1A47" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"',
-    '<rect x="17" y="10" width="56" height="54" rx="12" fill="#FFFFFF"></rect><path d="M17 26V22a12 12 0 0 1 12-12h32a12 12 0 0 1 12 12v4Z" fill="${top}"></path><circle cx="35" cy="42" r="3" fill="#2E1A47" stroke="none"></circle><circle cx="55" cy="42" r="3" fill="#2E1A47" stroke="none"></circle><path d="M39 49q6 6 12 0" fill="none"></path><ellipse cx="28" cy="50" rx="4" ry="2.500" fill="#FDA4AF" stroke="none"></ellipse><ellipse cx="62" cy="50" rx="4" ry="2.500" fill="#FDA4AF" stroke="none"></ellipse><path d="M8 20v8M4 24h8M81 46v8M77 50h8" stroke="${aksen}"></path>',
+    '<rect x="17" y="10" width="56" height="54" rx="12" fill="#FFFFFF"></rect><path d="M17 26V22a12 12 0 0 1 12-12h32a12 12 0 0 1 12 12v4Z" fill="$top"></path><circle cx="35" cy="42" r="3" fill="#2E1A47" stroke="none"></circle><circle cx="55" cy="42" r="3" fill="#2E1A47" stroke="none"></circle><path d="M39 49q6 6 12 0" fill="none"></path><ellipse cx="28" cy="50" rx="4" ry="2.500" fill="#FDA4AF" stroke="none"></ellipse><ellipse cx="62" cy="50" rx="4" ry="2.500" fill="#FDA4AF" stroke="none"></ellipse><path d="M8 20v8M4 24h8M81 46v8M77 50h8" stroke="$aksen"></path>',
   );
 
   static String produkBotol() => _svg(
@@ -148,7 +148,7 @@ class Art {
   }) => _svg(
     '0 0 350 200',
     'stroke="#2E1A47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"',
-    '<circle cx="175" cy="105" r="88" fill="#FFFFFF" opacity="0.65" stroke="none"></circle> <ellipse cx="175" cy="188" rx="105" ry="9" fill="${lantai}" stroke="none"></ellipse> <path d="M118 104q-22-2-26-24M232 112q18 4 22 22M148 174v12M202 174v12" fill="none" stroke-width="4"></path> <rect x="118" y="36" width="114" height="140" rx="22" fill="#FFFFFF"></rect> <path d="M118 80V58a22 22 0 0 1 22-22h70a22 22 0 0 1 22 22v22Z" fill="${top}"></path> <path d="M175 46v24M163 58h24" stroke="#FFFFFF" stroke-width="9"></path> <circle cx="154" cy="112" r="7" fill="#2E1A47" stroke="none"></circle><circle cx="196" cy="112" r="7" fill="#2E1A47" stroke="none"></circle> <circle cx="156.500" cy="109.500" r="2.500" fill="#FFFFFF" stroke="none"></circle><circle cx="198.500" cy="109.500" r="2.500" fill="#FFFFFF" stroke="none"></circle> <ellipse cx="141" cy="128" rx="9" ry="5" fill="#FDA4AF" stroke="none"></ellipse><ellipse cx="209" cy="128" rx="9" ry="5" fill="#FDA4AF" stroke="none"></ellipse> <path d="M162 126q13 18 26 0Z" fill="#9F1239"></path> <path d="M146 154h58M156 164h38" stroke="${garis}" stroke-width="5"></path> <g transform="rotate(18 290 140)"><rect x="272" y="104" width="36" height="72" rx="18" fill="#FFFFFF"></rect><path d="M272 138v-16a18 18 0 0 1 36 0v16Z" fill="#FB7185"></path><circle cx="283" cy="150" r="3" fill="#2E1A47" stroke="none"></circle><circle cx="297" cy="150" r="3" fill="#2E1A47" stroke="none"></circle><path d="M285 158q5 5 10 0" fill="none" stroke-width="2.500"></path></g> <path d="m62 120 5 11 11 5-11 5-5 11-5-11-11-5 11-5Z" fill="#FDE047" stroke-width="2.500"></path> <circle cx="80" cy="50" r="9" fill="#FB7185"></circle><circle cx="278" cy="56" r="7" fill="#4ADE80"></circle> <path d="M40 70v16M32 78h16M316 80v12M310 86h12" stroke="${aksen}" stroke-width="4"></path>',
+    '<circle cx="175" cy="105" r="88" fill="#FFFFFF" opacity="0.65" stroke="none"></circle> <ellipse cx="175" cy="188" rx="105" ry="9" fill="$lantai" stroke="none"></ellipse> <path d="M118 104q-22-2-26-24M232 112q18 4 22 22M148 174v12M202 174v12" fill="none" stroke-width="4"></path> <rect x="118" y="36" width="114" height="140" rx="22" fill="#FFFFFF"></rect> <path d="M118 80V58a22 22 0 0 1 22-22h70a22 22 0 0 1 22 22v22Z" fill="$top"></path> <path d="M175 46v24M163 58h24" stroke="#FFFFFF" stroke-width="9"></path> <circle cx="154" cy="112" r="7" fill="#2E1A47" stroke="none"></circle><circle cx="196" cy="112" r="7" fill="#2E1A47" stroke="none"></circle> <circle cx="156.500" cy="109.500" r="2.500" fill="#FFFFFF" stroke="none"></circle><circle cx="198.500" cy="109.500" r="2.500" fill="#FFFFFF" stroke="none"></circle> <ellipse cx="141" cy="128" rx="9" ry="5" fill="#FDA4AF" stroke="none"></ellipse><ellipse cx="209" cy="128" rx="9" ry="5" fill="#FDA4AF" stroke="none"></ellipse> <path d="M162 126q13 18 26 0Z" fill="#9F1239"></path> <path d="M146 154h58M156 164h38" stroke="$garis" stroke-width="5"></path> <g transform="rotate(18 290 140)"><rect x="272" y="104" width="36" height="72" rx="18" fill="#FFFFFF"></rect><path d="M272 138v-16a18 18 0 0 1 36 0v16Z" fill="#FB7185"></path><circle cx="283" cy="150" r="3" fill="#2E1A47" stroke="none"></circle><circle cx="297" cy="150" r="3" fill="#2E1A47" stroke="none"></circle><path d="M285 158q5 5 10 0" fill="none" stroke-width="2.500"></path></g> <path d="m62 120 5 11 11 5-11 5-5 11-5-11-11-5 11-5Z" fill="#FDE047" stroke-width="2.500"></path> <circle cx="80" cy="50" r="9" fill="#FB7185"></circle><circle cx="278" cy="56" r="7" fill="#4ADE80"></circle> <path d="M40 70v16M32 78h16M316 80v12M310 86h12" stroke="$aksen" stroke-width="4"></path>',
   );
 
   static String lonceng() => _svg(
@@ -177,7 +177,7 @@ class Art {
 
   static String hati({String isi = '#FB7185'}) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="#2E1A47" stroke-width="1.800" stroke-linejoin="round"',
+    'fill="$isi" stroke="#2E1A47" stroke-width="1.800" stroke-linejoin="round"',
     '<path d="M12 20S3 15 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 15 12 20 12 20Z"></path>',
   );
 
@@ -211,7 +211,7 @@ class Art {
     String tebal = '2',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="${tebal}" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="$tebal" stroke-linecap="round" stroke-linejoin="round"',
     '<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3Z"></path>',
   );
 
@@ -221,7 +221,7 @@ class Art {
     String tebal = '2',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="${tebal}" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="$tebal" stroke-linecap="round" stroke-linejoin="round"',
     '<path d="M5 8h14l-1.500 13h-11Z"></path><path d="M9 10V6a3 3 0 0 1 6 0v4" fill="none"></path>',
   );
 
@@ -231,7 +231,7 @@ class Art {
     String tebal = '2',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="${tebal}" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="$tebal" stroke-linecap="round" stroke-linejoin="round"',
     '<path d="M5 3h14v18l-3.500-2-3.500 2-3.500-2L5 21Z"></path><path d="M9 8h6M9 12h6" fill="none"></path>',
   );
 
@@ -241,7 +241,7 @@ class Art {
     String tebal = '2',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="${tebal}" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="$tebal" stroke-linecap="round" stroke-linejoin="round"',
     '<circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4.500-6 8-6s7 2 8 6"></path>',
   );
 
@@ -250,7 +250,7 @@ class Art {
     String garis = '#2E1A47',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
     '<path d="M5 12h14" fill="none"></path>',
   );
 
@@ -259,7 +259,7 @@ class Art {
     String garis = '#2E1A47',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
     '<path d="M6 6l12 12M18 6 6 18" fill="none"></path>',
   );
 
@@ -268,7 +268,7 @@ class Art {
     String garis = '#2E1A47',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
     '<path d="m5 12.5 4.5 4.5L19 7.5" fill="none"></path>',
   );
 
@@ -277,7 +277,7 @@ class Art {
     String garis = '#2E1A47',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
     '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3" fill="none"></circle>',
   );
 
@@ -286,7 +286,7 @@ class Art {
     String garis = '#2E1A47',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
     '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3" fill="none"></circle><path d="M4 4l16 16" fill="none"></path>',
   );
 
@@ -295,7 +295,7 @@ class Art {
     String garis = '#2E1A47',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
     '<path d="M4 20h4L19 9l-4-4L4 16Z"></path><path d="m13.5 6.5 4 4" fill="none"></path>',
   );
 
@@ -304,7 +304,7 @@ class Art {
     String garis = '#2E1A47',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
     '<rect x="5" y="11" width="14" height="10" rx="3"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none"></path>',
   );
 
@@ -313,7 +313,7 @@ class Art {
     String garis = '#2E1A47',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
     '<rect x="3" y="4" width="18" height="7" rx="3"></rect><rect x="3" y="13" width="18" height="7" rx="3"></rect><path d="M7 7.500h.01M7 16.500h.01" fill="none"></path>',
   );
 
@@ -322,7 +322,7 @@ class Art {
     String garis = '#2E1A47',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
     '<circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01" fill="none"></path>',
   );
 
@@ -331,7 +331,7 @@ class Art {
     String garis = '#2E1A47',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
     '<path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" fill="none"></path><path d="m16 8 4 4-4 4M20 12H9" fill="none"></path>',
   );
 
@@ -340,7 +340,7 @@ class Art {
     String garis = '#2E1A47',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
     '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none"></path>',
   );
 
@@ -349,7 +349,7 @@ class Art {
     String garis = '#2E1A47',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
     '<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.500 17a5 5 0 0 1 7 0M4 4l16 16" fill="none"></path>',
   );
 
@@ -358,7 +358,7 @@ class Art {
     String garis = '#2E1A47',
   }) => _svg(
     '0 0 24 24',
-    'fill="${isi}" stroke="${garis}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    'fill="$isi" stroke="$garis" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
     '<circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.500-3.500M8.500 9h.01M13.500 9h.01M9 14q2-2 4 0" fill="none"></path>',
   );
 

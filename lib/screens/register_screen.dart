@@ -42,10 +42,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
     var skor = 0.0;
     if (p.length >= 6) skor += 0.34;
     if (p.length >= 9) skor += 0.22;
-    if (RegExp(r'[0-9]').hasMatch(p) && RegExp(r'[A-Za-z]').hasMatch(p))
+    if (RegExp(r'[0-9]').hasMatch(p) && RegExp(r'[A-Za-z]').hasMatch(p)) {
       skor += 0.22;
-    if (RegExp(r'[^A-Za-z0-9]').hasMatch(p) || RegExp(r'[A-Z]').hasMatch(p))
+    }
+    if (RegExp(r'[^A-Za-z0-9]').hasMatch(p) || RegExp(r'[A-Z]').hasMatch(p)) {
       skor += 0.22;
+    }
     return skor.clamp(0.1, 1.0);
   }
 
