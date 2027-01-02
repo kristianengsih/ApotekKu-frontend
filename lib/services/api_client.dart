@@ -39,7 +39,8 @@ class ApiClient {
   static Future<dynamic> put(String path, {Object? body}) =>
       _send('PUT', path, body: body);
 
-  static Future<dynamic> delete(String path) => _send('DELETE', path);
+  static Future<dynamic> delete(String path, {Object? body}) =>
+      _send('DELETE', path, body: body);
 
   /// Server membungkus hasil dalam {"data": ...}; kategori mengirim langsung.
   static dynamic data(dynamic decoded) {
@@ -89,7 +90,7 @@ class ApiClient {
           pending = http.put(uri, headers: headers, body: encoded);
           break;
         case 'DELETE':
-          pending = http.delete(uri, headers: headers);
+          pending = http.delete(uri, headers: headers, body: encoded);
           break;
         default:
           pending = http.get(uri, headers: headers);

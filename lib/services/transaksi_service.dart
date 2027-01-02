@@ -24,6 +24,11 @@ class TransaksiService {
     return Transaksi.fromJson(Map<String, dynamic>.from(res as Map));
   }
 
+  /// Hapus satu transaksi dari riwayat (permanen).
+  static Future<void> hapus(int idTransaksi) async {
+    await ApiClient.delete('/api/transaksi/$idTransaksi');
+  }
+
   static Future<List<Transaksi>> getRiwayat() async {
     final res = ApiClient.data(await ApiClient.get('/api/transaksi'));
     if (res is! List) return const [];

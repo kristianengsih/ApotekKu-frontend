@@ -16,6 +16,11 @@ class FavoritService {
     }
   }
 
+  static Future<void> hapusSemua() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_key);
+  }
+
   /// Mengubah status favorit; mengembalikan status terbaru.
   static Future<bool> ubah(int idObat) async {
     final prefs = await SharedPreferences.getInstance();

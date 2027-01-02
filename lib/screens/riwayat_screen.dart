@@ -74,6 +74,45 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
     }
   }
 
+  // Hapus: minta konfirmasi dulu, lalu buang kartu dari daftar.
+  Future<void> _hapus(Transaksi t) async {
+    final yakin = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        icon: const Icon(Icons.delete_forever, color: Colors.red, size: 48),
+        title: const Text('Hapus transaksi?'),
+        content: Text(
+          'Transaksi #${t.idTransaksi} akan dihapus permanen dari riwayat.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Batal'),
+          ),
+          TextButton.icon(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            icon: const Icon(Icons.delete_outline),
+            label: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (yakin != true) return;
+
+    try {
+      await TransaksiService.hapus(t.idTransaksi);
+      if (!mounted) return;
+      setState(() {
+        _data.removeWhere((x) => x.idTransaksi == t.idTransaksi);
+      });
+      tampilkanSnack(context, 'Transaksi berhasil dihapus');
+    } catch (e) {
+      if (!mounted) return;
+      tampilkanSnack(context, pesanError(e));
+    }
+  }
+
   // "Beli lagi": masukkan semua barang transaksi ini ke keranjang.
   Future<void> _beliLagi(Transaksi t) async {
     try {
@@ -189,6 +228,8 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
           final n = _nada[i % _nada.length];
           return Padding(
             padding: const EdgeInsets.only(bottom: 12),
+            // key: supaya state animasi tidak tertukar setelah ada yang dihapus.
+            key: ValueKey(t.idTransaksi),
             child: FadeSlideIn(index: i, child: _kartu(t, n)),
           );
         },
@@ -259,12 +300,23 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
                 formatRupiah(t.totalHarga),
                 style: AppText.fredoka(17, weight: FontWeight.w700),
               ),
-              PillButton(
-                label: 'Beli lagi',
-                color: n.tombol,
-                filled: n.terisi,
-                textColor: n.teksTombol,
-                onPressed: () => _beliLagi(t),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    tooltip: 'Hapus transaksi',
+                    icon: const Icon(Icons.delete_outline, color: Colors.red),
+                    onPressed: () => _hapus(t),
+                  ),
+                  const SizedBox(width: 4),
+                  PillButton(
+                    label: 'Beli lagi',
+                    color: n.tombol,
+                    filled: n.terisi,
+                    textColor: n.teksTombol,
+                    onPressed: () => _beliLagi(t),
+                  ),
+                ],
               ),
             ],
           ),

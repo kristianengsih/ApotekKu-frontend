@@ -1,6 +1,7 @@
 import '../models/user.dart';
 import '../state/cart.dart';
 import 'api_client.dart';
+import 'favorit_service.dart';
 import 'session.dart';
 
 class AuthService {
@@ -62,6 +63,13 @@ class AuthService {
       '/api/profile/password',
       body: {'password_lama': passwordLama, 'password_baru': passwordBaru},
     );
+  }
+
+  /// Hapus akun di server (permanen), lalu bersihkan data di perangkat.
+  static Future<void> hapusAkun(String password) async {
+    await ApiClient.delete('/api/profile', body: {'password': password});
+    await FavoritService.hapusSemua();
+    await logout();
   }
 
   static Future<void> logout() async {

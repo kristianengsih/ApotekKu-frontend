@@ -72,6 +72,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  Future<void> _hapusAkun() async {
+    final berhasil = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const _HapusAkunDialog(),
+    );
+    if (berhasil != true || !mounted) return;
+    tampilkanSnack(context, 'Akun berhasil dihapus');
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const LoginScreen()),
+      (route) => false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = Session.user;
@@ -227,6 +242,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     height: 22,
                   ),
                   onPressed: _logout,
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextButton.icon(
+                onPressed: _hapusAkun,
+                style: TextButton.styleFrom(foregroundColor: AppColors.danger),
+                icon: const Icon(Icons.delete_forever),
+                label: Text(
+                  'Hapus Akun',
+                  style: AppText.nunito(
+                    14,
+                    weight: FontWeight.w800,
+                    color: AppColors.danger,
+                  ),
                 ),
               ),
             ],
@@ -504,6 +533,86 @@ class _UbahPasswordDialogState extends State<_UbahPasswordDialog> {
         PillButton(
           label: _loading ? 'Menyimpan...' : 'Simpan',
           onPressed: _loading ? null : _simpan,
+        ),
+      ],
+    );
+  }
+}
+
+/// Konfirmasi hapus akun dengan password.
+class _HapusAkunDialog extends StatefulWidget {
+  const _HapusAkunDialog();
+
+  @override
+  State<_HapusAkunDialog> createState() => _HapusAkunDialogState();
+}
+
+class _HapusAkunDialogState extends State<_HapusAkunDialog> {
+  final _password = TextEditingController();
+  bool _loading = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _password.dispose();
+    super.dispose();
+  }
+
+  Future<void> _hapus() async {
+    if (_password.text.isEmpty) {
+      setState(() => _error = 'Password harus diisi');
+      return;
+    }
+
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+
+    try {
+      await AuthService.hapusAkun(_password.text);
+      if (!mounted) return;
+      Navigator.pop(context, true);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = pesanError(e);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return dialogForm(
+      judul: 'Hapus Akun',
+      isi: [
+        const Icon(Icons.delete_forever, color: AppColors.danger, size: 56),
+        const SizedBox(height: 8),
+        Text(
+          'Akun dan seluruh riwayat transaksimu akan dihapus permanen. '
+          'Masukkan password untuk melanjutkan.',
+          textAlign: TextAlign.center,
+          style: AppText.nunito(13, color: AppColors.muted),
+        ),
+        const SizedBox(height: 12),
+        CandyField(controller: _password, label: 'Password', obscure: true),
+        if (_error != null) ...[
+          const SizedBox(height: 12),
+          Text(_error!, style: AppText.nunito(13, color: AppColors.danger)),
+        ],
+      ],
+      aksi: [
+        PillButton(
+          label: 'Batal',
+          filled: false,
+          color: AppColors.muted,
+          onPressed: _loading ? null : () => Navigator.pop(context, false),
+        ),
+        PillButton(
+          label: _loading ? 'Menghapus...' : 'Hapus',
+          color: AppColors.danger,
+          onPressed: _loading ? null : _hapus,
         ),
       ],
     );
